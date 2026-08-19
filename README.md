@@ -14,7 +14,7 @@
 
 I am a SOC analyst who learned by building things and breaking them. My background is not in a traditional security pipeline. I started in customer support and logistics, where I developed the habit of spotting patterns in chaotic data streams. That same instinct now drives how I approach threat detection.
 
-Over the past year I built four projects that cover the full spectrum of security operations. The most recent is a purple team SMB brute force detection lab where I architected a segmented VirtualBox network with OPNsense as a perimeter firewall, a Windows Server 2016 Domain Controller as the target, and REMnux as the attack platform. I simulated a live adversarial campaign using Hydra, generated 99 failed logins and one successful compromise in about two seconds, then built a real time Splunk dashboard with threshold based alerting and cross source correlation between OPNsense syslog and Windows EventCode 4625 and 4624. The project taught me more from the silence than the attack. When Hydra first ran and nothing showed up in Splunk, I had to trace the failure through misconfigured TCP input ports, a missing Windows TA on Linux Splunk, Ubuntu firewall blocking syslog ingestion, and VirtualBox NAT quirks that masked the true source IP. I mapped the full kill chain to MITRE ATT&CK T1110, T1078, and T1021.002.
+Over the past year I built five projects that cover the full spectrum of security operations. The most recent is a multi stage reconnaissance and Active Directory penetration testing lab that extends my earlier SMB brute force work into a complete purple team exercise. I architected a segmented VirtualBox network with OPNsense as a perimeter firewall, a Windows Server 2016 Domain Controller running Active Directory, and a Kali Linux attacker machine. I executed a full five phase attack chain starting with social engineering for username acquisition, followed by Nmap reconnaissance, Hydra password spraying that generated 105 failed logins before a successful compromise, LDAP enumeration of the entire domain user base, and post compromise privilege enumeration via NetExec. On the defensive side, I built a real time Splunk dashboard called Detection Engineering1 with time series visualization, threshold based alerting, and correlation queries that tie together Windows EventCode 4625 and 4624 with OPNsense syslog data. I mapped the full kill chain to MITRE ATT&CK covering T1566, T1046, T1110, T1078, T1087, and T1021.002.
 
 Before that I analyzed 11,562 packets in Wireshark to isolate 411 C2 beacon packets from the STRRAT malware family, decoding Base64 encoded victim window titles and system profiling data sent to a hardcoded Lithuanian IP. I used NetworkMiner for first pass triage, pulled Kerberos AS REP hashes for a compromised user, then built 7 Sigma detection rules and 6 YARA rules. I documented 18 IOCs in STIX 2.1 and MISP format with MITRE ATT&CK mapping across 9 techniques.
 
@@ -80,15 +80,16 @@ Verify: [Certificate](https://techmadesimple.net/certificate/c205fbcd-8396-40e9-
 
 **Network Forensics:** Wireshark, NetworkMiner, tcpdump, capinfos, display filters, stream analysis
 
-**Network Security:** Nmap, IDS/IPS, firewall analysis, Active Directory, SPF/DKIM/DMARC, OPNsense
+**Network Security:** Nmap, IDS/IPS, firewall analysis, Active Directory, LDAP, SPF/DKIM/DMARC, OPNsense
 
 **Threat Intel:** Sigma rules, YARA rules, STIX 2.1, MISP, AbuseIPDB, CyberChef
 
-**Adversarial Simulation:** Hydra, password spray campaigns, brute force detection, purple team methodology
+**Adversarial Simulation:** Hydra, password spray campaigns, LDAP enumeration, brute force detection, purple team methodology
 
 **Frameworks:** MITRE ATT&CK, NIST SP 800-53/61, Unified Kill Chain, Pyramid of Pain, GDPR, ISO 27001
 
 **Infrastructure:** Windows, macOS, Linux (Bash), Python, ServiceNow, JIRA, VirtualBox
+
 
 **Investigation:** Phishing analysis, ANY.RUN, VirusTotal, malware traffic analysis, protocol decode
 
@@ -96,7 +97,26 @@ Verify: [Certificate](https://techmadesimple.net/certificate/c205fbcd-8396-40e9-
 
 ## Projects
 
-### 1. SMB Brute Force Detection Lab
+### 1. Multi Stage Reconnaissance & Active Directory Penetration Testing Lab
+**Purple Team Project | VirtualBox · OPNsense · Splunk Enterprise · Windows Server 2016 · Kali Linux · Hydra · ldapsearch · NetExec**
+
+[GitHub Repository](https://github.com/ojamadickson-creator/multi-stage-recon-lab) | [YouTube Demo](https://www.youtube.com/watch?v=NHnI9oP_xTY)
+
+Architected a segmented virtual network with OPNsense perimeter firewall separating a WAN attacker zone (192.168.57.0/24) from a LAN target zone (192.168.56.0/24), forcing all adversarial traffic to cross a realistic enterprise boundary.
+
+Executed a full five phase red team attack chain: social engineering for username acquisition, Nmap service enumeration against Active Directory ports, Hydra password spraying over SMB that generated 105 failed logins before successful authentication as vagrant:vagrant, LDAP enumeration of the full domain user base including Administrator and krbtgt, and post compromise privilege enumeration using NetExec SMB command execution.
+
+Engineered comprehensive blue team detection in Splunk Enterprise including threshold based alerting on EventCode 4625, timechart burst visualization, successful authentication monitoring via EventCode 4624, and a correlation query that maps the entire attack narrative from brute force through compromise.
+
+Built the Detection Engineering1 dashboard with three panels that answer the core SOC questions: is an attack happening, what is the pattern over time, and did they succeed. Cross source correlation links OPNsense syslog with Windows Event Logs for complete visibility.
+
+Mapped the full kill chain to MITRE ATT&CK: T1566 (Phishing), T1046 (Network Service Scanning), T1110 (Brute Force), T1078 (Valid Accounts), T1087 (Account Discovery), and T1021.002 (SMB/Windows Admin Shares).
+
+***
+
+### 2. SMB Brute Force Detection Lab
+
+
 **Purple Team Project | VirtualBox · OPNsense · Splunk Enterprise · Windows Server 2016 · REMnux · Hydra**
 
 [GitHub Repository](https://github.com/ojamadickson-creator/purple-team-smb-detection-lab/tree/main) | [YouTube Demo](https://www.youtube.com/watch?v=wYPfKIGx95Y)
@@ -115,7 +135,7 @@ Mapped the full kill chain to MITRE ATT&CK: T1110 (Brute Force), T1078 (Valid Ac
 
 ***
 
-### 2. STRRAT Malicious PCAP Traffic Analysis
+### 3. STRRAT Malicious PCAP Traffic Analysis
 **Independent Project | Jun 2026**
 
 [GitHub Repository](https://github.com/ojamadickson-creator/strrat-pcap-forensics)
@@ -128,7 +148,7 @@ Built 7 Sigma detection rules and 6 YARA rules. Documented 18 IOCs in STIX 2.1/M
 
 ***
 
-### 3. Network Perimeter Breach Investigation
+### 4. Network Perimeter Breach Investigation
 **TryHackMe | 2026**
 
 [GitHub Portfolio](https://github.com/ojamadickson-creator/SOC-Analyst-Professional-Portfolio)
@@ -141,7 +161,7 @@ Built 5 Splunk detection rules, mapped findings to 14 MITRE ATT&CK techniques, a
 
 ***
 
-### 4. SOC Alert Triage — CEO Phishing Attack
+### 5. SOC Alert Triage — CEO Phishing Attack
 **TryHackMe | 2026**
 
 [GitHub Portfolio](https://github.com/ojamadickson-creator/SOC-Analyst-Portfolio)
