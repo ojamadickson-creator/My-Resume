@@ -80,23 +80,17 @@ Verify: [Certificate](https://techmadesimple.net/certificate/c205fbcd-8396-40e9-
 
 ## Technical Skills
 
-**SOC & Detection:** Splunk SPL, SIEM correlation, log analysis, MITRE ATT&CK, incident triage, IOC documentation, phishing investigation, dashboard building, alerting creation, ANY.RUN, VirusTotal
-
-**Network Forensics:** Wireshark, NetworkMiner, tcpdump, capinfos, display filters, stream analysis
-
-**Network Security:** Nmap, IDS/IPS, firewall analysis, Active Directory, LDAP, SPF/DKIM/DMARC, OPNsense
-
-**Threat Intel:** Sigma rules, YARA rules, STIX 2.1, MISP, AbuseIPDB, CyberChef
-
-**Adversarial Simulation:** Hydra, password spray campaigns, LDAP enumeration, brute force detection, purple team methodology
-
-**Frameworks:** MITRE ATT&CK, NIST SP 800-53/61, Unified Kill Chain, Pyramid of Pain, GDPR, ISO 27001
-
-**Infrastructure:** Windows, macOS, Linux (Bash), Python, ServiceNow, JIRA, VirtualBox
-
-
-**Investigation:** Phishing analysis, ANY.RUN, VirusTotal, malware traffic analysis, protocol decode
-
+| Category | Skills |
+|:---|:---|
+| **SOC & Detection** | Splunk SPL, SIEM correlation, log analysis, MITRE ATT&CK mapping, incident triage, IOC documentation, phishing investigation, dashboard building, alerting creation, ANY.RUN, VirusTotal, DLP detection, endpoint auditing, Windows Event ID analysis, syslog ingestion, Splunk Universal Forwarder deployment, control testing |
+| **Network Forensics** | Wireshark, NetworkMiner, tcpdump, capinfos, display filters, stream analysis, SMB protocol analysis, packet capture validation |
+| **Network Security** | Nmap, IDS/IPS, Suricata custom rule creation, firewall analysis and rule engineering, stateful firewall troubleshooting, Active Directory, LDAP, SPF/DKIM/DMARC, OPNsense, network segmentation verification |
+| **Threat Intel** | Sigma rules, YARA rules, STIX 2.1, MISP, AbuseIPDB, CyberChef |
+| **Adversarial Simulation** | Hydra, password spray campaigns, LDAP enumeration, brute force detection, SMB exfiltration simulation, impacket, purple team methodology |
+| **Endpoint Security** | Windows audit policies, SACL configuration, file system monitoring, Event ID 4663 analysis |
+| **Frameworks** | MITRE ATT&CK, NIST SP 800-53/61, Unified Kill Chain, Pyramid of Pain, GDPR, ISO 27001 |
+| **Infrastructure** | Windows, macOS, Linux (Bash), PowerShell, Python, ServiceNow, JIRA, VirtualBox |
+| **Investigation** | Phishing analysis, ANY.RUN, VirusTotal, malware traffic analysis, protocol decode |
 ***
 
 ## Projects
