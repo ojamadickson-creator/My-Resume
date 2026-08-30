@@ -95,7 +95,25 @@ Verify: [Certificate](https://techmadesimple.net/certificate/c205fbcd-8396-40e9-
 
 ## Projects
 
-### 1. Multi Stage Reconnaissance & Active Directory Penetration Testing Lab
+### 1. Simulated Data Exfiltration & DLP Detection
+
+Blue Team Project | VirtualBox · OPNsense · Splunk Enterprise · Windows 10 · Kali Linux · Suricata · PowerShell · impacket
+
+[GitHub Repository](https://github.com/ojamadickson-creator/Data-Exfiltration-DLP-Detection) | [YouTube Demo](https://youtu.be/Z6pmFaNt-tQ)
+
+Architected a segmented virtual network with OPNsense perimeter firewall separating a WAN attacker zone (192.168.57.0/24) from a LAN victim zone (192.168.56.0/24), forcing all exfiltration traffic to cross a realistic enterprise boundary.
+
+Simulated a realistic insider threat and data theft scenario on the Windows 10 victim endpoint: generated 500 rows of fake PII into a CSV using PowerShell, enabled file system auditing with auditpol and set a SACL on the Documents folder, compressed the data into exfil_package.zip using Compress-Archive, and copied the archive across the firewall to a Kali Linux SMB drop server over TCP 445.
+
+Engineered comprehensive dual-angle detection in Splunk Enterprise. On the endpoint side, Event ID 4663 logged powershell.exe reading the archive with ReadData access. On the network side, a custom Suricata signature fired alongside OPNsense filterlog entries recording the SMB session from LAN to WAN. Wrote a destination-based SPL query that flags SMB traffic leaving the internal subnet regardless of file size, surviving evasion tactics like compression and splitting that would defeat volume-based rules.
+
+Built a surgical firewall containment rule that blocks SMB egress from LAN to WAN while preserving management access. Troubleshot two real failures before it worked: a dual-homed workstation with a leftover VirtualBox NAT adapter bypassed the firewall entirely, and rule order killed the block before evaluation because pf's quick keyword makes first match win. Validated the fix with a control test toggling the rule on and off, proving causation through victim-side error codes, silent tcpdump on Kali, and climbing pfctl counters.
+
+Mapped the full kill chain to MITRE ATT&CK: T1560.001 (Archive Collected Data: Archive via Utility) and T1048.003 (Exfiltration Over Unencrypted Non-C2 Protocol).
+
+***
+
+### 2. Multi Stage Reconnaissance & Active Directory Penetration Testing Lab
 **Purple Team Project | VirtualBox · OPNsense · Splunk Enterprise · Windows Server 2016 · Kali Linux · Hydra · ldapsearch · NetExec**
 
 [GitHub Repository](https://github.com/ojamadickson-creator/multi-stage-recon-lab) | [YouTube Demo](https://www.youtube.com/watch?v=NHnI9oP_xTY)
@@ -112,7 +130,7 @@ Mapped the full kill chain to MITRE ATT&CK: T1566 (Phishing), T1046 (Network Ser
 
 ***
 
-### 2. SMB Brute Force Detection Lab
+### 3. SMB Brute Force Detection Lab
 
 
 **Purple Team Project | VirtualBox · OPNsense · Splunk Enterprise · Windows Server 2016 · REMnux · Hydra**
@@ -133,7 +151,7 @@ Mapped the full kill chain to MITRE ATT&CK: T1110 (Brute Force), T1078 (Valid Ac
 
 ***
 
-### 3. STRRAT Malicious PCAP Traffic Analysis
+### 4. STRRAT Malicious PCAP Traffic Analysis
 **Independent Project | Jun 2026**
 
 [GitHub Repository](https://github.com/ojamadickson-creator/strrat-pcap-forensics)
@@ -146,7 +164,7 @@ Built 7 Sigma detection rules and 6 YARA rules. Documented 18 IOCs in STIX 2.1/M
 
 ***
 
-### 4. Network Perimeter Breach Investigation
+### 5. Network Perimeter Breach Investigation
 **TryHackMe | 2026**
 
 [GitHub Portfolio](https://github.com/ojamadickson-creator/SOC-Analyst-Professional-Portfolio)
@@ -159,7 +177,7 @@ Built 5 Splunk detection rules, mapped findings to 14 MITRE ATT&CK techniques, a
 
 ***
 
-### 5. SOC Alert Triage — CEO Phishing Attack
+### 6. SOC Alert Triage — CEO Phishing Attack
 **TryHackMe | 2026**
 
 [GitHub Portfolio](https://github.com/ojamadickson-creator/SOC-Analyst-Portfolio)
